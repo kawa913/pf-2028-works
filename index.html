@@ -1,106 +1,1143 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<title>かわう | Works Portfolio</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#f2f4ff;background:#0a0c1c url('bg.jpg') center/cover fixed no-repeat;min-height:100vh}
-.wrap{max-width:960px;margin:0 auto;padding:56px 20px 80px}
-header{text-align:center;padding:48px 20px 40px;background:rgba(10,14,36,.55);border:1px solid rgba(255,255,255,.14);border-radius:24px;backdrop-filter:blur(10px)}
-h1{font-size:2.6rem;letter-spacing:.08em}
-.sub{margin-top:10px;color:#c6cdf5;line-height:1.8}
-.links{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.08)}
-.links a:hover{background:rgba(255,255,255,.2)}
-section{margin-top:36px;background:rgba(10,14,36,.62);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;backdrop-filter:blur(10px)}
-h2{font-size:1.25rem;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.18)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{display:block;color:inherit;text-decoration:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;transition:.15s}
-.card:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-.title{font-weight:700;line-height:1.55}
-.role{margin-top:8px;color:#b9c2f2;font-size:.9rem;line-height:1.6}
-.badge{display:inline-block;margin-top:10px;font-size:.78rem;color:#ffe9a8;border:1px solid rgba(255,233,168,.5);border-radius:999px;padding:3px 10px}
-ul.skills{list-style:none;line-height:2;color:#e6eaff}
-ul.skills b{color:#fff}
-footer{text-align:center;margin-top:40px;color:#9aa5d6;font-size:.85rem}
-@media(max-width:600px){h1{font-size:2rem}section{padding:20px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>森川 一跳 — Portfolio</title>
+  <meta
+    name="description"
+    content="金沢工業大学 メディア情報学部 メディア情報学科 森川 一跳の映像・音楽制作 / コンテンツ制作実績ポートフォリオ。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-veil: rgba(247, 247, 245, 0.84);
+      --bg-card: #FFFFFF;
+      --bg-frame: #EFECE7;
+      --ink: #181818;
+      --ink-sub: #4F4F4B;
+      --ink-muted: #767670;
+      --border: #DCDCD8;
+      --border-hover: #9C9C96;
+      --radius: 2px;
+      --max-width: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Zen Kaku Gothic New', sans-serif;
+      background-color: #F7F7F5;
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 背景画像上のオフホワイト半透明レイヤー（文字・カードの可読性を確保） */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-veil);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* =================================================
+       1. Compact Header（スクロールなしで即Worksが入る構成）
+       ================================================= */
+    .site-header {
+      padding: 32px 0 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .header-affiliation {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-sub);
+      margin-bottom: 4px;
+    }
+
+    .header-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 16px;
+    }
+
+    .header-name {
+      font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .header-reading {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .header-subtitle {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--ink-sub);
+    }
+
+    /* =================================================
+       2. Works Section（主役セクション・即表示）
+       ================================================= */
+    .works-section {
+      padding: 32px 0 64px;
+    }
+
+    .works-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 24px;
+      margin-bottom: 16px;
+    }
+
+    .works-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .works-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .works-en {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .works-count-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Editorial Category Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .filter-tab {
+      position: relative;
+      padding: 6px 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.18s ease;
+    }
+
+    .filter-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -11px;
+      height: 1.5px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+    }
+
+    .filter-tab.active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .filter-tab.active::after {
+      transform: scaleX(1);
+    }
+
+    .filter-count {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    /* Works Grid & Opaque White Cards */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .work-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-frame);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .work-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .yt-corner-label {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 7px;
+      background-color: rgba(24, 24, 24, 0.86);
+      color: #FFFFFF;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      border-radius: var(--radius);
+    }
+
+    /* Static Monochrome 16:9 Frame (Niconico / TikTok / X) */
+    .platform-frame {
+      width: 100%;
+      height: 100%;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-frame);
+      color: var(--ink);
+    }
+
+    .platform-frame-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .platform-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .platform-id svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .platform-arrow {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .platform-frame-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .platform-frame-sub {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .work-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 16px 18px 18px;
+      background-color: var(--bg-card);
+    }
+
+    .work-category {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    /* Monochrome Metric Tag */
+    .work-metric-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background-color: var(--ink);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    .work-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .work-desc {
+      font-size: 0.78rem;
+      color: var(--ink-sub);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .work-link:hover {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .work-link svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* =================================================
+       3. Bottom Summary Section（コンパクト・不透明白面）
+       ================================================= */
+    .summary-section {
+      padding: 0 0 48px;
+    }
+
+    .summary-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 48px;
+    }
+
+    .summary-heading {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .summary-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--ink-sub);
+      line-height: 1.65;
+    }
+
+    .summary-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .summary-item-label {
+      display: block;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1px;
+    }
+
+    /* =================================================
+       Footer & Photo Credit
+       ================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+    }
+
+    .footer-copy {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .photo-credit {
+      font-size: 11px;
+      color: #888882;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-top {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-top:hover {
+      text-decoration: underline;
+    }
+
+    /* =================================================
+       Responsive
+       ================================================= */
+    @media (max-width: 960px) {
+      .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .summary-grid {
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .site-header {
+        padding: 24px 0 18px;
+      }
+
+      .works-section {
+        padding: 24px 0 48px;
+      }
+
+      .filter-tabs {
+        gap: 4px 16px;
+      }
+
+      .works-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-box {
+        padding: 20px 18px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>かわう</h1>
-<p class="sub">歌唱 / ギター・ベース演奏 / ボーカルMIX・マスタリング / 動画制作<br>制作実績ポートフォリオ</p>
-<div class="links">
-<a href="https://lit.link/kawaw" target="_blank" rel="noopener">lit.link</a>
-<a href="https://x.com/913kawaw" target="_blank" rel="noopener">X</a>
-<a href="https://www.tiktok.com/@kawaw913" target="_blank" rel="noopener">TikTok</a>
-</div>
-</header>
+  <!-- =========================================================
+       1. Compact Header（氏名・所属・サブタイトルのみ）
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div>
+        <p class="header-affiliation">
+          金沢工業大学 メディア情報学部 メディア情報学科 3年（2028年卒業予定）
+        </p>
+        <div class="header-name-row">
+          <h1 class="header-name">森川 一跳</h1>
+          <span class="header-reading">モリカワ イット</span>
+        </div>
+      </div>
+      <p class="header-subtitle">映像・音楽制作 / コンテンツ制作実績</p>
+    </div>
+  </header>
 
-<section>
-<h2>他者の歌ってみた／ボーカルMIX担当</h2>
-<div class="grid">
-<a class="card" href="https://youtu.be/tneRjtbEx8I" target="_blank" rel="noopener"><div class="title">染色体に魔法 / ひらぎ 歌ってみた ver.あじろ</div><div class="role">担当：MIX</div></a>
-<a class="card" href="https://youtu.be/V9hLhLBG94I" target="_blank" rel="noopener"><div class="title">死にたくなったら電話して（彼方-kanata-）</div><div class="role">担当：MIX</div></a>
-</div>
-</section>
+  <main>
+    <!-- =========================================================
+         2. Works Section（制作実績一覧・インパクト順21件）
+         ========================================================= -->
+    <section class="works-section" id="works">
+      <div class="container">
+        <div class="works-top-bar">
+          <div class="works-title-group">
+            <h2 class="works-title">制作実績</h2>
+            <span class="works-en">Works</span>
+          </div>
+          <p class="works-count-note">全 <span id="works-total-count">21</span> 件</p>
+        </div>
 
-<section>
-<h2>自分の歌ってみた／歌唱・MIXほか</h2>
-<div class="grid">
-<a class="card" href="https://youtu.be/nwxoYEEd8GU" target="_blank" rel="noopener"><div class="title">ふたりぼっち音楽隊 / 猫舘 こたつ</div><div class="role">担当：歌唱・MIX</div></a>
-<a class="card" href="https://youtu.be/T2ncBdkr4wU" target="_blank" rel="noopener"><div class="title">エメラルド / こんにちは谷田さん</div><div class="role">担当：歌・MIX・初音ミク調声</div></a>
-<a class="card" href="https://youtu.be/wW7OmFT_uLo" target="_blank" rel="noopener"><div class="title">ポルターガイスト / Kai</div><div class="role">担当：歌唱・MIX</div></a>
-<a class="card" href="https://www.nicovideo.jp/watch/sm46846160" target="_blank" rel="noopener"><div class="title">「ねえ、言っちゃうよ。」初星学園 cover（ニコニコ動画）</div><div class="role">担当：歌・MIX・動画</div></a>
-<a class="card" href="https://youtu.be/nWvA0WnxF1M" target="_blank" rel="noopener"><div class="title">メタモルフォーゼ / 初星学園</div><div class="role">担当：Vocal・Mix・Photography</div></a>
-<a class="card" href="https://youtu.be/3uCQdaPooyI" target="_blank" rel="noopener"><div class="title">プアプア / 東京真中</div><div class="role">担当：歌唱・MIX</div></a>
-<a class="card" href="https://www.tiktok.com/@kawaw913/video/7695306814476340486" target="_blank" rel="noopener"><div class="title">Agitato / 初星学園（TikTok・ショート）</div><div class="role">担当：歌唱</div><span class="badge">再生約2.7万回・いいね2,461</span></a>
-</div>
-</section>
+        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="カテゴリー絞り込み">
+          <button type="button" class="filter-tab active" data-category="すべて" role="tab" aria-selected="true">
+            すべて<span class="filter-count" data-count-for="すべて"></span>
+          </button>
+          <button type="button" class="filter-tab" data-category="ボーカルMIX・音楽制作" role="tab" aria-selected="false">
+            ボーカルMIX・音楽制作<span class="filter-count" data-count-for="ボーカルMIX・音楽制作"></span>
+          </button>
+          <button type="button" class="filter-tab" data-category="ギター演奏" role="tab" aria-selected="false">
+            ギター演奏<span class="filter-count" data-count-for="ギター演奏"></span>
+          </button>
+          <button type="button" class="filter-tab" data-category="ベース演奏" role="tab" aria-selected="false">
+            ベース演奏<span class="filter-count" data-count-for="ベース演奏"></span>
+          </button>
+          <button type="button" class="filter-tab" data-category="映像制作・SNS実績" role="tab" aria-selected="false">
+            映像制作・SNS実績<span class="filter-count" data-count-for="映像制作・SNS実績"></span>
+          </button>
+        </div>
 
-<section>
-<h2>オリジナル曲への参加／ギター担当</h2>
-<div class="grid">
-<a class="card" href="https://youtu.be/d54GIBFJELM" target="_blank" rel="noopener"><div class="title">東京キネマティックナイト / DmyDoll</div><div class="role">担当：ギター</div></a>
-</div>
-</section>
+        <div class="works-grid" id="works-grid" aria-live="polite">
+          <!-- worksData から自動描画されます -->
+        </div>
+      </div>
+    </section>
 
-<section>
-<h2>ギター弾いてみた</h2>
-<div class="grid">
-<a class="card" href="https://youtu.be/9HFlseOJF4I" target="_blank" rel="noopener"><div class="title">なぜ？謎？！ANSWER「名探偵プリキュア！」ED</div><div class="role">担当：ギター演奏</div><span class="badge">再生約14万回・高評価3,372</span></a>
-<a class="card" href="https://youtu.be/PN7_NKvOSBg" target="_blank" rel="noopener"><div class="title">SHIAWASE FOR YOU!</div><div class="role">担当：ギター演奏</div></a>
-<a class="card" href="https://www.tiktok.com/@kawaw913/video/7524973986602585361" target="_blank" rel="noopener"><div class="title">スノウドロップ / Conton Candy（TikTok・ショート）</div><div class="role">担当：ギター演奏</div><span class="badge">再生約1.1万回・いいね1,174</span></a>
-<a class="card" href="https://youtu.be/zsaat7w2TIM" target="_blank" rel="noopener"><div class="title">浅草Guilty Girlの歌 / 高橋ポルカ</div><div class="role">担当：ギター演奏</div></a>
-<a class="card" href="https://youtu.be/NxRggu33u18" target="_blank" rel="noopener"><div class="title">メニメリ・メモリーズ！/ シネフォト部（TVアニメ「mono」OP）</div><div class="role">担当：ギター演奏</div></a>
-<a class="card" href="https://x.com/913kawaw/status/2033867190546620715" target="_blank" rel="noopener"><div class="title">Star-mine（スターマイン）/ 初星学園（X投稿）</div><div class="role">担当：ギター演奏</div><span class="badge">いいね3,892</span></a>
-</div>
-</section>
+    <!-- =========================================================
+         3. Bottom Summary Section（最下部・コンパクト補足）
+         ========================================================= -->
+    <section class="summary-section" id="summary">
+      <div class="container">
+        <div class="summary-box">
+          <div class="summary-grid">
+            <div>
+              <h2 class="summary-heading">主な定量実績</h2>
+              <ul class="summary-list">
+                <li>
+                  <span class="summary-item-label">ギター演奏動画</span>
+                  YouTube 再生約14万回・高評価3,372／X 3,892いいね／TikTok 再生約1.1万回
+                </li>
+                <li>
+                  <span class="summary-item-label">歌ってみた・ベース演奏</span>
+                  TikTok 再生約2.7万回（歌唱）／YouTube 再生約1.1万回（ベース）
+                </li>
+                <li>
+                  <span class="summary-item-label">SNS拡散実績</span>
+                  X 日常動画 12万いいね／トレンドMAD動画 1.9万いいね
+                </li>
+                <li>
+                  <span class="summary-item-label">クリエイター受託</span>
+                  ボーカルMIX・楽器録音の有償受注・納品対応
+                </li>
+              </ul>
+            </div>
 
-<section>
-<h2>ベース弾いてみた</h2>
-<div class="grid">
-<a class="card" href="https://youtu.be/s8hJiP6CnNY" target="_blank" rel="noopener"><div class="title">ORESAMA / パラレルモーション</div><div class="role">担当：ベース演奏</div></a>
-<a class="card" href="https://youtu.be/DenKk8wpAD4" target="_blank" rel="noopener"><div class="title">将棋一番！(feat.歌愛ユキ) / Yukopi</div><div class="role">担当：ベース演奏</div><span class="badge">再生約1.1万回・高評価293</span></a>
-<a class="card" href="https://youtu.be/G43g-mSpEoY" target="_blank" rel="noopener"><div class="title">MONSTER / 藍井エイル</div><div class="role">担当：ベース演奏・MIX・動画編集</div></a>
-</div>
-</section>
+            <div>
+              <h2 class="summary-heading">スキル・使用ツール</h2>
+              <ul class="summary-list">
+                <li>
+                  <span class="summary-item-label">映像制作</span>
+                  Adobe Premiere Pro / After Effects（演奏連動・リアルタイム歌詞同期表現、MAD・日常動画編集）
+                </li>
+                <li>
+                  <span class="summary-item-label">音楽制作</span>
+                  Studio One 7 / Melodyne / RX 10 / UADx (1176, LA-2A, Pultec) / Ozone 12 / Neutron 5 / ギター・ベース演奏・録音
+                </li>
+                <li>
+                  <span class="summary-item-label">分析・進行管理</span>
+                  YouTubeアナリティクス分析 / 視聴維持率改善・PDCA / 納期管理・顧客対応
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<section>
-<h2>使用ツール・スキル</h2>
-<ul class="skills">
-<li><b>音楽制作：</b>Studio One 7（ボーカルエディット〜マスタリング）、iZotope Ozone / Neutron / Nectar / RX、UADx、Melodyne</li>
-<li><b>演奏・録音：</b>ギター／ベース／歌唱の演奏・録音、有償ボーカルMIX受注</li>
-<li><b>映像：</b>Premiere Pro / After Effects（モーショングラフィックス・VFX・カメラトラッキング）、Photoshop、Blender</li>
-<li><b>SNS運用：</b>YouTube / TikTok / X の運用、視聴維持率・アルゴリズム分析に基づく改善</li>
-</ul>
-</section>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 森川 一跳</p>
+      <div class="footer-right">
+        <span class="photo-credit">Photo: お台場にて本人撮影</span>
+        <a href="#top" class="footer-top">Page Top</a>
+      </div>
+    </div>
+  </footer>
 
-<footer>© かわう</footer>
-</div>
+  <script>
+    /* =====================================================================
+       【運用用データ配列】worksData（インパクト順・全21件）
+       今後、新しい実績を追加する際は、以下の配列にオブジェクトを1件追加してください。
+       - title       : タイトル
+       - category    : 'ボーカルMIX・音楽制作' | 'ギター演奏' | 'ベース演奏' | '映像制作・SNS実績'
+       - description : 担当・内容
+       - metrics     : （任意）再生数・いいね・依頼種別などの実績数値
+       - url         : YouTube / Niconico / TikTok / X のURL
+       ===================================================================== */
+    /* === worksData START === */
+    const worksData = [
+      {
+        title: 'なぜ？謎？！ANSWER / ギター弾いてみた「名探偵プリキュア！」ED',
+        category: 'ギター演奏',
+        description: 'ギター演奏・録音・動画編集',
+        metrics: 'YouTube 再生約14万回・高評価3,372',
+        url: 'https://youtu.be/9HFlseOJF4I'
+      },
+      {
+        title: '日常風景ショート動画',
+        category: '映像制作・SNS実績',
+        description: '企画・撮影・動画編集',
+        metrics: 'X 12万いいね獲得',
+        url: 'https://x.com/913kawaw/status/2089665358571426085'
+      },
+      {
+        title: 'Agitato / 初星学園 - 歌ってみた（ショート）',
+        category: 'ボーカルMIX・音楽制作',
+        description: '歌唱',
+        metrics: 'TikTok 再生約2.7万回・いいね2,461',
+        url: 'https://www.tiktok.com/@kawaw913/video/7695306814476340486'
+      },
+      {
+        title: '流行を掛け合わせたMAD動画',
+        category: '映像制作・SNS実績',
+        description: '企画・映像編集',
+        metrics: 'X 1.9万いいね獲得',
+        url: 'https://x.com/913kawaw/status/2123738625859035363'
+      },
+      {
+        title: 'スノウドロップ / Conton Candy - Guitar cover（「青春ブタ野郎はサンタクロースの夢を見ない」OP）',
+        category: 'ギター演奏',
+        description: 'ギター演奏・録音・動画編集',
+        metrics: 'TikTok 再生約1.1万回・いいね1,174',
+        url: 'https://www.tiktok.com/@kawaw913/video/7524973986602585361'
+      },
+      {
+        title: '将棋一番！(feat.歌愛ユキ) / Yukopi - ベース弾いてみた',
+        category: 'ベース演奏',
+        description: 'ベース演奏・録音・動画編集',
+        metrics: 'YouTube 再生約1.1万回・高評価293',
+        url: 'https://youtu.be/DenKk8wpAD4'
+      },
+      {
+        title: 'Star-mine（スターマイン）/ 初星学園（学園アイドルマスター）- ギター演奏',
+        category: 'ギター演奏',
+        description: 'ギター演奏・動画編集',
+        metrics: 'X 3,892いいね獲得',
+        url: 'https://x.com/913kawaw/status/2033867190546620715'
+      },
+      {
+        title: '東京キネマティックナイト / DmyDoll',
+        category: 'ギター演奏',
+        description: 'オリジナル楽曲へのギター演奏・レコーディング参加',
+        metrics: '外部オリジナル楽曲参加',
+        url: 'https://youtu.be/d54GIBFJELM'
+      },
+      {
+        title: '染色体に魔法 / ひらぎ 歌ってみた ver.あじろ（あじろ）',
+        category: 'ボーカルMIX・音楽制作',
+        description: 'ボーカルMIX担当（他者歌唱作品の依頼制作）',
+        metrics: '外部依頼制作',
+        url: 'https://youtu.be/tneRjtbEx8I'
+      },
+      {
+        title: '死にたくなったら電話して（彼方-kanata-／原曲：カササギ）',
+        category: 'ボーカルMIX・音楽制作',
+        description: 'ボーカルMIX担当（他者歌唱作品の依頼制作）',
+        metrics: '外部依頼制作',
+        url: 'https://youtu.be/V9hLhLBG94I'
+      },
+      {
+        title: 'MONSTER / 藍井エイル - ベース弾いてみた（TVアニメ「ようこそ実力至上主義の教室へ 4th Season」OP）',
+        category: 'ベース演奏',
+        description: 'ベース演奏・MIX・動画編集',
+        url: 'https://youtu.be/G43g-mSpEoY'
+      },
+      {
+        title: 'メニメリ・メモリーズ！/ シネフォト部【ギター弾いてみた】（TVアニメ「mono」OP）',
+        category: 'ギター演奏',
+        description: 'ギター演奏・録音・動画編集',
+        url: 'https://youtu.be/NxRggu33u18'
+      },
+      {
+        title: '【イキヅライブ！】浅草Guilty Girlの歌 / 高橋ポルカ - ギター弾いてみた',
+        category: 'ギター演奏',
+        description: 'ギター演奏・録音・動画編集',
+        url: 'https://youtu.be/zsaat7w2TIM'
+      },
+      {
+        title: 'SHIAWASE FOR YOU! ギター弾いてみた',
+        category: 'ギター演奏',
+        description: 'ギター演奏・録音・動画編集',
+        url: 'https://youtu.be/PN7_NKvOSBg'
+      },
+      {
+        title: 'ORESAMA / パラレルモーション - ベース弾いてスラップの練習',
+        category: 'ベース演奏',
+        description: 'ベース演奏（スラップ奏法）・録音・動画編集',
+        url: 'https://youtu.be/s8hJiP6CnNY'
+      },
+      {
+        title: 'エメラルド / こんにちは谷田さん - 歌ってみた かわう',
+        category: 'ボーカルMIX・音楽制作',
+        description: '歌唱・ボーカルMIX・初音ミク調声（コーラス）',
+        url: 'https://youtu.be/T2ncBdkr4wU'
+      },
+      {
+        title: '「ねえ、言っちゃうよ。」初星学園 cover',
+        category: 'ボーカルMIX・音楽制作',
+        description: '歌唱・ボーカルMIX・MV動画制作',
+        url: 'https://www.nicovideo.jp/watch/sm46846160'
+      },
+      {
+        title: 'メタモルフォーゼ / 初星学園 - かわう',
+        category: 'ボーカルMIX・音楽制作',
+        description: 'Vocal・Mix・Photography',
+        url: 'https://youtu.be/nWvA0WnxF1M'
+      },
+      {
+        title: 'プアプア / 東京真中 - 歌ってみた ver.かわう',
+        category: 'ボーカルMIX・音楽制作',
+        description: '歌唱・ボーカルMIX',
+        url: 'https://youtu.be/3uCQdaPooyI'
+      },
+      {
+        title: 'ふたりぼっち音楽隊 / 猫舘 こたつ - 歌ってみた かわう',
+        category: 'ボーカルMIX・音楽制作',
+        description: '歌唱・ボーカルMIX',
+        url: 'https://youtu.be/nwxoYEEd8GU'
+      },
+      {
+        title: 'ポルターガイスト / Kai - かわう(cover)',
+        category: 'ボーカルMIX・音楽制作',
+        description: '歌唱・ボーカルMIX',
+        url: 'https://youtu.be/wW7OmFT_uLo'
+      }
+    ];
+    /* === worksData END === */
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.replace(/^www\./, '');
+        if (host === 'youtu.be') {
+          const id = parsed.pathname.split('/').filter(Boolean)[0];
+          return id || null;
+        }
+        if (host === 'youtube.com' || host === 'm.youtube.com') {
+          const v = parsed.searchParams.get('v');
+          if (v) return v;
+          const parts = parsed.pathname.split('/').filter(Boolean);
+          if ((parts[0] === 'shorts' || parts[0] === 'embed') && parts[1]) {
+            return parts[1];
+          }
+        }
+      } catch (_) {
+        return null;
+      }
+      return null;
+    }
+
+    function detectPlatform(url) {
+      if (!url) return 'other';
+      try {
+        const host = new URL(url).hostname.replace(/^www\./, '');
+        if (host === 'youtu.be' || host === 'youtube.com' || host === 'm.youtube.com') {
+          return 'youtube';
+        }
+        if (host === 'nicovideo.jp' || host === 'sp.nicovideo.jp' || host === 'nico.ms') {
+          return 'niconico';
+        }
+        if (host === 'tiktok.com' || host === 'vm.tiktok.com' || host === 'm.tiktok.com') {
+          return 'tiktok';
+        }
+        if (host === 'x.com' || host === 'twitter.com') {
+          return 'x';
+        }
+      } catch (_) {
+        return 'other';
+      }
+      return 'other';
+    }
+
+    function createArrowIcon() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.8');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const line1 = document.createElementNS(ns, 'line');
+      line1.setAttribute('x1', '7');
+      line1.setAttribute('y1', '17');
+      line1.setAttribute('x2', '17');
+      line1.setAttribute('y2', '7');
+
+      const poly = document.createElementNS(ns, 'polyline');
+      poly.setAttribute('points', '8 7 17 7 17 16');
+
+      svg.append(line1, poly);
+      return svg;
+    }
+
+    function createXIcon() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'currentColor');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute(
+        'd',
+        'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'
+      );
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function createNiconicoIcon() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.8');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const rect = document.createElementNS(ns, 'rect');
+      rect.setAttribute('x', '3');
+      rect.setAttribute('y', '6');
+      rect.setAttribute('width', '18');
+      rect.setAttribute('height', '13');
+      rect.setAttribute('rx', '1.5');
+
+      const ant = document.createElementNS(ns, 'path');
+      ant.setAttribute('d', 'M8 2l4 4 4-4');
+
+      svg.append(rect, ant);
+      return svg;
+    }
+
+    function createTikTokIcon() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'currentColor');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute(
+        'd',
+        'M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z'
+      );
+      svg.appendChild(path);
+      return svg;
+    }
+
+    const PLATFORM_CONFIG = {
+      youtube: {
+        btnText: 'YouTubeで見る'
+      },
+      niconico: {
+        name: 'Niconico',
+        sub: 'ニコニコ動画にて公開',
+        btnText: 'ニコニコ動画で見る',
+        iconFn: createNiconicoIcon
+      },
+      tiktok: {
+        name: 'TikTok',
+        sub: 'TikTokにて公開',
+        btnText: 'TikTokで見る',
+        iconFn: createTikTokIcon
+      },
+      x: {
+        name: 'X',
+        sub: 'X（旧Twitter）にて公開',
+        btnText: 'Xで投稿を見る',
+        iconFn: createXIcon
+      },
+      other: {
+        name: 'Archive',
+        sub: '外部サイトにて公開',
+        btnText: 'リンクを開く',
+        iconFn: null
+      }
+    };
+
+    function createMediaElement(work) {
+      const mediaLink = document.createElement('a');
+      mediaLink.className = 'work-media';
+      mediaLink.href = work.url;
+      mediaLink.target = '_blank';
+      mediaLink.rel = 'noopener noreferrer';
+      mediaLink.setAttribute('aria-label', `${work.title} を開く`);
+
+      const platform = detectPlatform(work.url);
+      const ytId = platform === 'youtube' ? extractYouTubeId(work.url) : null;
+
+      if (ytId) {
+        const img = document.createElement('img');
+        img.className = 'work-thumb';
+        img.src = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+        img.alt = work.title;
+        img.loading = 'lazy';
+
+        const label = document.createElement('span');
+        label.className = 'yt-corner-label';
+        label.textContent = 'YouTube';
+
+        mediaLink.append(img, label);
+        return mediaLink;
+      }
+
+      const conf = PLATFORM_CONFIG[platform] || PLATFORM_CONFIG.other;
+      const frame = document.createElement('div');
+      frame.className = 'platform-frame';
+
+      const top = document.createElement('div');
+      top.className = 'platform-frame-top';
+
+      const idSpan = document.createElement('span');
+      idSpan.className = 'platform-id';
+      if (conf.iconFn) {
+        idSpan.appendChild(conf.iconFn());
+      }
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = conf.name;
+      idSpan.appendChild(nameSpan);
+
+      const arrow = document.createElement('span');
+      arrow.className = 'platform-arrow';
+      arrow.textContent = 'External';
+
+      top.append(idSpan, arrow);
+
+      const bottom = document.createElement('div');
+      const titleEl = document.createElement('p');
+      titleEl.className = 'platform-frame-title';
+      titleEl.textContent = work.title;
+
+      const subEl = document.createElement('p');
+      subEl.className = 'platform-frame-sub';
+      subEl.textContent = conf.sub;
+
+      bottom.append(titleEl, subEl);
+      frame.append(top, bottom);
+      mediaLink.appendChild(frame);
+      return mediaLink;
+    }
+
+    function updateCategoryCounts() {
+      const totalEl = document.getElementById('works-total-count');
+      if (totalEl) {
+        totalEl.textContent = String(worksData.length);
+      }
+
+      const counts = { 'すべて': worksData.length };
+      worksData.forEach((item) => {
+        counts[item.category] = (counts[item.category] || 0) + 1;
+      });
+
+      document.querySelectorAll('[data-count-for]').forEach((el) => {
+        const cat = el.getAttribute('data-count-for');
+        el.textContent = `(${counts[cat] || 0})`;
+      });
+    }
+
+    function renderWorks(category = 'すべて') {
+      const grid = document.getElementById('works-grid');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+
+      const filtered =
+        category === 'すべて'
+          ? worksData
+          : worksData.filter((item) => item.category === category);
+
+      filtered.forEach((work) => {
+        const card = document.createElement('article');
+        card.className = 'work-card';
+
+        const media = createMediaElement(work);
+
+        const body = document.createElement('div');
+        body.className = 'work-body';
+
+        const catSpan = document.createElement('span');
+        catSpan.className = 'work-category';
+        catSpan.textContent = work.category;
+        body.appendChild(catSpan);
+
+        if (work.metrics) {
+          const metricTag = document.createElement('span');
+          metricTag.className = 'work-metric-tag';
+          metricTag.textContent = work.metrics;
+          body.appendChild(metricTag);
+        }
+
+        const title = document.createElement('h3');
+        title.className = 'work-title';
+        title.textContent = work.title;
+
+        const desc = document.createElement('p');
+        desc.className = 'work-desc';
+        desc.textContent = work.description;
+
+        const platform = detectPlatform(work.url);
+        const btnConf = PLATFORM_CONFIG[platform] || PLATFORM_CONFIG.other;
+
+        const link = document.createElement('a');
+        link.className = 'work-link';
+        link.href = work.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        const linkLabel = document.createElement('span');
+        linkLabel.textContent = btnConf.btnText;
+        link.append(linkLabel, createArrowIcon());
+
+        body.append(title, desc, link);
+        card.append(media, body);
+        grid.appendChild(card);
+      });
+    }
+
+    function initFilterTabs() {
+      const tabs = document.querySelectorAll('#filter-tabs .filter-tab');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+
+          const selectedCategory = tab.getAttribute('data-category') || 'すべて';
+          renderWorks(selectedCategory);
+        });
+      });
+    }
+
+    updateCategoryCounts();
+    initFilterTabs();
+    renderWorks('すべて');
+  </script>
 </body>
 </html>
