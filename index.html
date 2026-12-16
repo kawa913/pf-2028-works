@@ -1027,47 +1027,25 @@
         return mediaLink;
       }
 
-      mediaLink.appendChild(createPlatformFrame(work, platform));
-
       if (platform === 'tiktok') {
-        fetchTikTokThumb(work.url).then((thumbUrl) => {
-          if (!thumbUrl) return;
-          const img = document.createElement('img');
-          img.className = 'work-thumb';
-          img.alt = work.title;
-          img.loading = 'lazy';
-          img.referrerPolicy = 'no-referrer';
-          img.addEventListener('load', () => {
-            const label = document.createElement('span');
-            label.className = 'yt-corner-label';
-            label.textContent = 'TikTok';
-            mediaLink.replaceChildren(img, label);
-          });
-          img.src = thumbUrl;
-        }).catch(() => {});
-      }
-
-      return mediaLink;
-    }
-
-    async function fetchTikTokThumb(videoUrl) {
-      const cacheKey = 'thumb-cache:' + videoUrl;
-      try {
-        const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-        if (cached && cached.url && Date.now() - cached.ts < 12 * 60 * 60 * 1000) {
-          return cached.url;
+        const idMatch = work.url.match(/\/video\/(\d+)/);
+        if (idMatch) {
+          const wrap = document.createElement('div');
+          wrap.className = 'work-media';
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.tiktok.com/player/v1/${idMatch[1]}?description=0&music_info=0&rel=0`;
+          iframe.title = work.title;
+          iframe.loading = 'lazy';
+          iframe.allow = 'fullscreen; encrypted-media; picture-in-picture';
+          iframe.allowFullscreen = true;
+          iframe.style.cssText = 'width:100%;height:100%;border:0;display:block;';
+          wrap.appendChild(iframe);
+          return wrap;
         }
-      } catch (_) {}
-      const res = await fetch('https://api.microlink.io?url=' + encodeURIComponent(videoUrl));
-      if (!res.ok) return null;
-      const json = await res.json();
-      const thumbUrl = json && json.data && json.data.image && json.data.image.url;
-      if (thumbUrl) {
-        try {
-          localStorage.setItem(cacheKey, JSON.stringify({ url: thumbUrl, ts: Date.now() }));
-        } catch (_) {}
       }
-      return thumbUrl || null;
+
+      mediaLink.appendChild(createPlatformFrame(work, platform));
+      return mediaLink;
     }
 
     function createPlatformFrame(work, platform) {
