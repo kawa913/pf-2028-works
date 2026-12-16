@@ -698,7 +698,8 @@
         category: '映像制作・SNS実績',
         description: '企画・撮影・動画編集',
         metrics: 'X 12万いいね獲得',
-        url: 'https://x.com/913kawaw/status/2089665358571426085'
+        url: 'https://x.com/913kawaw/status/2089665358571426085',
+        thumb: 'https://pbs.twimg.com/amplify_video_thumb/2088669221723267072/img/8g_q4ZR7irSDa4iO.jpg'
       },
       {
         title: 'Agitato / 初星学園 - 歌ってみた（ショート）',
@@ -712,7 +713,8 @@
         category: '映像制作・SNS実績',
         description: '企画・映像編集',
         metrics: 'X 1.9万いいね獲得',
-        url: 'https://x.com/913kawaw/status/2123738625859035363'
+        url: 'https://x.com/913kawaw/status/2123738625859035363',
+        thumb: 'https://pbs.twimg.com/amplify_video_thumb/2123460040510279680/img/VKqyhhr9_qrPGwaW.jpg'
       },
       {
         title: 'スノウドロップ / Conton Candy - Guitar cover（「青春ブタ野郎はサンタクロースの夢を見ない」OP）',
@@ -733,7 +735,8 @@
         category: 'ギター演奏',
         description: 'ギター演奏・動画編集',
         metrics: 'X 3,892いいね獲得',
-        url: 'https://x.com/913kawaw/status/2033867190546620715'
+        url: 'https://x.com/913kawaw/status/2033867190546620715',
+        thumb: 'https://pbs.twimg.com/amplify_video_thumb/2033398484691546113/img/RQUsUovVfSw5XJii.jpg'
       },
       {
         title: '東京キネマティックナイト / DmyDoll',
@@ -990,6 +993,25 @@
       const platform = detectPlatform(work.url);
       const ytId = platform === 'youtube' ? extractYouTubeId(work.url) : null;
 
+      if (work.thumb) {
+        const img = document.createElement('img');
+        img.className = 'work-thumb';
+        img.src = work.thumb;
+        img.alt = work.title;
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => {
+          mediaLink.replaceChildren(createPlatformFrame(work, platform));
+        });
+
+        const label = document.createElement('span');
+        label.className = 'yt-corner-label';
+        label.textContent = (PLATFORM_CONFIG[platform] || PLATFORM_CONFIG.other).name || 'Link';
+
+        mediaLink.append(img, label);
+        return mediaLink;
+      }
+
       if (ytId) {
         const img = document.createElement('img');
         img.className = 'work-thumb';
@@ -1005,6 +1027,50 @@
         return mediaLink;
       }
 
+      mediaLink.appendChild(createPlatformFrame(work, platform));
+
+      if (platform === 'tiktok') {
+        fetchTikTokThumb(work.url).then((thumbUrl) => {
+          if (!thumbUrl) return;
+          const img = document.createElement('img');
+          img.className = 'work-thumb';
+          img.alt = work.title;
+          img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer';
+          img.addEventListener('load', () => {
+            const label = document.createElement('span');
+            label.className = 'yt-corner-label';
+            label.textContent = 'TikTok';
+            mediaLink.replaceChildren(img, label);
+          });
+          img.src = thumbUrl;
+        }).catch(() => {});
+      }
+
+      return mediaLink;
+    }
+
+    async function fetchTikTokThumb(videoUrl) {
+      const cacheKey = 'thumb-cache:' + videoUrl;
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (cached && cached.url && Date.now() - cached.ts < 12 * 60 * 60 * 1000) {
+          return cached.url;
+        }
+      } catch (_) {}
+      const res = await fetch('https://api.microlink.io?url=' + encodeURIComponent(videoUrl));
+      if (!res.ok) return null;
+      const json = await res.json();
+      const thumbUrl = json && json.data && json.data.image && json.data.image.url;
+      if (thumbUrl) {
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ url: thumbUrl, ts: Date.now() }));
+        } catch (_) {}
+      }
+      return thumbUrl || null;
+    }
+
+    function createPlatformFrame(work, platform) {
       const conf = PLATFORM_CONFIG[platform] || PLATFORM_CONFIG.other;
       const frame = document.createElement('div');
       frame.className = 'platform-frame';
@@ -1038,8 +1104,7 @@
 
       bottom.append(titleEl, subEl);
       frame.append(top, bottom);
-      mediaLink.appendChild(frame);
-      return mediaLink;
+      return frame;
     }
 
     function updateCategoryCounts() {
